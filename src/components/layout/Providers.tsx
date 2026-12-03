@@ -10,7 +10,7 @@ function ScrollManager() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (lenis) lenis.scrollTo(0, { immediate: true });
+    if (lenis && !window.location.hash) lenis.scrollTo(0, { immediate: true });
   }, [pathname, lenis]);
 
   return null;

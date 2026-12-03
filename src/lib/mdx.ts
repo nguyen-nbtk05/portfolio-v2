@@ -1,20 +1,52 @@
+import type { Root } from "hast";
+import { toString } from "hast-util-to-string";
+import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypePrettyCode, { type Options as PrettyCodeOptions } from "rehype-pretty-code";
+import { visit } from "unist-util-visit";
 import { CodeBlock } from "@/components/ui/CodeBlock";
+
+export type BlogHeading = {
+  id: string;
+  level: number;
+  title: string;
+};
 
 const prettyCodeOptions: PrettyCodeOptions = {
   theme: { dark: "github-dark", light: "github-light" },
   keepBackground: false,
 };
 
-export const mdxOptions = {
-  mdxOptions: {
-    remarkPlugins: [remarkGfm],
-    rehypePlugins: [rehypeSlug, [rehypePrettyCode, prettyCodeOptions]],
-  },
-} as const;
+export async function compileBlogMdx(source: string) {
+  const headings: BlogHeading[] = [];
 
-export const mdxComponents = {
-  pre: CodeBlock,
-};
+  function collectHeadings() {
+    return (tree: Root) => {
+      visit(tree, "element", (node) => {
+        const { id, className, hidden } = node.properties;
+        if (!/^h[1-6]$/.test(node.tagName) || typeof id !== "string" || !id || hidden) return;
+        if (Array.isArray(className) && className.includes("sr-only")) return;
+
+        const title = toString(node).trim();
+        if (!title) return;
+
+        node.properties.tabIndex ??= -1;
+        headings.push({ id, level: Number(node.tagName[1]), title });
+      });
+    };
+  }
+
+  const { content } = await compileMDX({
+    source,
+    components: { pre: CodeBlock },
+    options: {
+      mdxOptions: {
+        remarkPlugins: [remarkGfm],
+        rehypePlugins: [rehypeSlug, collectHeadings, [rehypePrettyCode, prettyCodeOptions]],
+      },
+    },
+  });
+
+  return { content, headings };
+}

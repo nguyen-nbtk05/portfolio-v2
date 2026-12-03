@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import {
   RiArrowLeftLine,
   RiAwardLine,
@@ -14,8 +12,9 @@ import {
   RiTimeLine,
   RiUserStarLine,
 } from "@remixicon/react";
+import BlogTableOfContents from "@/components/ui/BlogTableOfContents";
 import { getBlog, getBlogSlugs } from "@/lib/content";
-import { mdxComponents, mdxOptions } from "@/lib/mdx";
+import { compileBlogMdx } from "@/lib/mdx";
 
 export const dynamicParams = false;
 
@@ -56,22 +55,17 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   const blog = getBlog(slug);
   if (!blog) notFound();
 
+  const { content, headings } = await compileBlogMdx(blog.body);
   const isProjectShowcase = blog.category === "Project Showcase";
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-20 text-black transition-colors duration-300 dark:text-white md:px-8">
+    <div className="flex w-full flex-col gap-4 px-4 py-16 text-black transition-colors duration-300 dark:text-white md:px-8">
       <Link href="/blogs" className="inline-flex w-fit items-center gap-2 text-gray-500 transition-colors hover:text-black dark:hover:text-white">
         <RiArrowLeftLine size={20} />
         <span>Back to Blogs</span>
       </Link>
 
-      <div className="flex flex-col gap-6 overflow-hidden rounded-md border border-gray-200 bg-white p-6 shadow-sm dark:border-[#1F1F1F] dark:bg-[#0A0A0A] md:p-8">
-        {blog.thumbnail ? (
-          <div className="relative h-60 w-full overflow-hidden rounded-md border border-gray-100 shadow-sm dark:border-white/5 md:h-96">
-            <Image src={blog.thumbnail} alt={blog.title} fill sizes="(max-width: 768px) 100vw, 60vw" className="object-cover" priority />
-          </div>
-        ) : null}
-
+      <div className="overflow-hidden rounded-md border border-gray-200 bg-white p-6 shadow-sm dark:border-[#1F1F1F] dark:bg-[#0A0A0A] md:p-8">
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <span className="flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-600 dark:border-blue-900/30 dark:bg-blue-950/30 dark:text-blue-400">
@@ -138,10 +132,12 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
         </div>
       )}
 
-      <article className="prose max-w-none leading-relaxed text-gray-700 dark:prose-invert dark:text-gray-300">
-        {/* @ts-expect-error next-mdx-remote/rsc types vs React 19 */}
-        <MDXRemote source={blog.body} options={mdxOptions} components={mdxComponents} />
-      </article>
+      <div className={headings.length > 0 ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_16rem]" : undefined}>
+        {headings.length > 0 && <BlogTableOfContents headings={headings} />}
+        <article className="prose min-w-0 max-w-none leading-relaxed text-gray-700 prose-headings:scroll-mt-24 prose-img:mx-auto prose-img:max-w-[min(90%,40rem)] dark:prose-invert dark:text-gray-300">
+          {content}
+        </article>
+      </div>
     </div>
   );
 }
