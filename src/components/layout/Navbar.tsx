@@ -4,7 +4,7 @@ import ThemeToggle from "../ui/ThemeToggle";
 
 export default function Navbar() {
   return (
-    <nav className="fixed right-5 top-5 z-40 flex gap-3 transition-all duration-300 sm:right-6 sm:gap-4 md:right-40">
+    <nav className="fixed right-5 top-5 z-40 flex gap-3 transition-all duration-300 sm:right-6 sm:gap-4 md:right-20">
       <Magnetic>
         <Link
           href="/"

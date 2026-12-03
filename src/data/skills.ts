@@ -12,16 +12,10 @@ export const skillsData: Record<string, Skill[]> = {
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
       description: "Python is a high-level, general-purpose programming language known for readable syntax and a broad ecosystem spanning automation, data, web development, and cybersecurity.",
     },
-    {
+    /*{
       name: "SQL",
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
       description: "SQL is a declarative language for storing, querying, and managing data in relational databases such as PostgreSQL, MySQL, and SQLite.",
-    },
-    /*{
-      name: "Rust",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg",
-      iconDark: "https://cdn.simpleicons.org/rust/white",
-      description: "Rust is a systems programming language focused on performance, memory safety, and concurrency through its ownership model without requiring a garbage collector.",
     },
     {
       name: "JavaScript",
@@ -33,12 +27,33 @@ export const skillsData: Record<string, Skill[]> = {
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
       description: "TypeScript extends JavaScript with static types for improved tooling, clarity, and reliability.",
     },
+    {
+      name: "Rust",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg",
+      iconDark: "https://cdn.simpleicons.org/rust/white",
+      description: "Rust is a systems programming language focused on performance, memory safety, and concurrency through its ownership model without requiring a garbage collector.",
+    },
+    {
+      name: "Nix",
+      icon: "https://cdn.simpleicons.org/nixos/5277C3",
+      description: "Nix is a functional language and package manager for defining reproducible builds and development environments.",
+    },
+    {
+      name: "SQL",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+      description: "SQL is a declarative language for storing, querying, and managing data in relational databases such as PostgreSQL, MySQL, and SQLite.",
+    }
   ],
   Linux: [
     {
       name: "Linux",
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
       description: "Linux is an open-source, Unix-like operating-system kernel that powers a wide range of servers, cloud platforms, embedded devices, and desktop distributions.",
+    },
+    {
+      name: "NixOS",
+      icon: "https://cdn.simpleicons.org/nixos/5277C3",
+      description: "NixOS is a Linux distribution whose system configuration and package management are built around Nix.",
     },
     {
       name: "Bash",
@@ -48,9 +63,9 @@ export const skillsData: Record<string, Skill[]> = {
   ],
   "Networking & Analysis": [
     {
-      name: "Wireshark",
-      icon: "https://cdn.simpleicons.org/wireshark",
-      description: "Wireshark is a widely used network packet analyzer that captures and dissects traffic in real time for troubleshooting, protocol analysis, and security investigation",
+      name: "Packet Tracer",
+      icon: "https://cdn.simpleicons.org/cisco",
+      description: "Cisco Packet Tracer is a visual network-simulation tool for building virtual topologies and practicing device configuration without dedicated physical hardware.",
     },
     {
       name: "YARA",
@@ -58,27 +73,12 @@ export const skillsData: Record<string, Skill[]> = {
       description: "YARA is a pattern-matching tool for identifying and classifying malware through rule-based signatures, commonly combined with hash matching for layered detection.",
     },
     {
-      name: "Packet Tracer",
-      icon: "https://cdn.simpleicons.org/cisco",
-      description: "Cisco Packet Tracer is a visual network-simulation tool for building virtual topologies and practicing device configuration without dedicated physical hardware.",
-    },
-    {
-      name: "Mininet",
-      icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'%3E%3Ccircle cx='18' cy='5' r='2.4'/%3E%3Ccircle cx='6' cy='12' r='2.4'/%3E%3Ccircle cx='18' cy='19' r='2.4'/%3E%3Cpath d='M8 10.5 16 6.5M8 13.5l8 4' stroke='%232563eb' stroke-width='1.8'/%3E%3C/svg%3E",
-      description: "Mininet is a network emulation platform that creates virtual hosts, switches, and controllers on a single machine for software-defined networking experiments with protocols such as OpenFlow.",
-    },
+      name: "Wireshark",
+      icon: "https://cdn.simpleicons.org/wireshark",
+      description: "Wireshark is a widely used network packet analyzer that captures and dissects traffic in real time for troubleshooting, protocol analysis, and security investigation",
+    }
   ],
   "Dev Tools": [
-    {
-      name: "Docker",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
-      description: "Docker is a containerization platform that packages applications with dependencies into isolated, portable containers for consistent deployment across environments.",
-    },
-    {
-      name: "Postman",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg",
-      description: "Postman is a collaboration platform for designing, testing, and documenting APIs through requests, collections, and automated test scripts.",
-    },
     {
       name: "Git",
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
@@ -89,6 +89,11 @@ export const skillsData: Record<string, Skill[]> = {
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
       iconDark: "https://cdn.simpleicons.org/github/white",
       description: "GitHub is a cloud platform built around Git for hosting repositories, reviewing code, tracking work, publishing documentation, and collaborating on software.",
+    },
+    {
+      name: "Docker",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
+      description: "Docker is a containerization platform that packages applications with dependencies into isolated, portable containers for consistent deployment across environments.",
     },
     /*{
       name: "Selenium",

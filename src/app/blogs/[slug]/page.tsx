@@ -59,7 +59,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   const isProjectShowcase = blog.category === "Project Showcase";
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-24 text-black transition-colors duration-300 dark:text-white md:px-8">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-20 text-black transition-colors duration-300 dark:text-white md:px-8">
       <Link href="/blogs" className="inline-flex w-fit items-center gap-2 text-gray-500 transition-colors hover:text-black dark:hover:text-white">
         <RiArrowLeftLine size={20} />
         <span>Back to Blogs</span>

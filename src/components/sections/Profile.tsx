@@ -17,8 +17,10 @@ import {
 const brandStyles: Record<string, string> = {
   Networking:
     "hover:bg-[#61dafb]/10 hover:text-[#61dafb] hover:border-[#61dafb]/40 dark:hover:border-[#61dafb]/60 hover:shadow-[0_0_12px_rgba(97,218,251,0.2)]",
-  Cybersecurity:
+  "Computer Networks":
     "hover:bg-[#e91e63]/10 hover:text-[#e91e63] hover:border-[#e91e63]/40 dark:hover:border-[#e91e63]/60 hover:shadow-[0_0_12px_rgba(233,30,99,0.2)]",
+  "Data Communications":
+    "hover:bg-[#4caf50]/10 hover:text-[#4caf50] hover:border-[#4caf50]/40 dark:hover:border-[#4caf50]/60 hover:shadow-[0_0_12px_rgba(76,175,80,0.2)]",
   "Linux systems":
     "hover:bg-[#f0d90a]/10 hover:text-[#f0d90a] hover:border-[#f0d90a]/40 dark:hover:border-[#f0d90a]/60 hover:shadow-[0_0_12px_rgba(240,217,10,0.2)]",
   Resume:
@@ -161,15 +163,13 @@ export default function Profile() {
             </p>
           </div>
           <div>
-            <p className="mt-4 whitespace-pre-line text-base font-semibold text-black dark:text-white sm:text-lg">
+            <p className="mt-8 whitespace-pre-line text-base font-semibold text-black dark:text-white sm:text-lg">
               Who am I?
             </p>
             <p className="mt-1 text-base leading-8 text-gray-600 dark:text-gray-300 sm:text-lg sm:leading-relaxed">
-              An individual with a strong technical inclination and a deep interest in{" "}
-              <TechBadge text="Linux systems" />,{" "}
+              <TechBadge text="Computer Networks"/>and{" "}<TechBadge text="Data Communications"/> undergraduate student, with a strong technical mindset and a deep interest in{" "}
               <TechBadge text="Networking" />and{" "}
-              <TechBadge text="Cybersecurity" />, combining academic training
-              with hands-on practice to build secure, resilient systems.
+              <TechBadge text="Linux systems" />
             </p>
           </div>
         </div>
