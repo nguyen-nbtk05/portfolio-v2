@@ -69,6 +69,14 @@ body {
   content: "" !important;
 }
 
+[data-rehype-pretty-code-figure] pre [data-line] span {
+  color: var(--shiki-light, inherit);
+}
+
+.dark [data-rehype-pretty-code-figure] pre [data-line] span {
+  color: var(--shiki-dark, inherit);
+}
+
 /* Magic UI: keep the circular reveal separate from navigation transitions. */
 html[data-magicui-theme-vt="active"]::view-transition-old(root),
 html[data-magicui-theme-vt="active"]::view-transition-new(root) {

@@ -1,0 +1,162 @@
+---
+title: "Hướng dẫn cài đặt và cấu hình Ubuntu cho người mới"
+excerpt: "Tạo USB cài Ubuntu, chọn cách cài phù hợp và thiết lập máy để dùng hằng ngày, từ cập nhật hệ thống đến gõ tiếng Việt."
+category: "Linux"
+date: "2026-12-05"
+thumbnail: "/blog-assets/ubuntu-cho-nguoi-moi/thumbnail.jpg"
+---
+
+Bạn có thể chạy thử Ubuntu từ USB để kiểm tra Wi-Fi, âm thanh và các thiết bị mình hay dùng trước khi cài. Bài này dùng **Ubuntu Desktop 26.04 LTS** trên PC hoặc laptop Intel/AMD 64-bit. Tên các nút được ghi theo giao diện tiếng Anh để bạn dễ đối chiếu với bộ cài.
+
+## Chuẩn bị trước khi cài
+
+- **Máy và USB.** Canonical công bố cấu hình CPU hai nhân từ 2 GHz, 6 GB RAM và 25 GB dung lượng trống cho Ubuntu Desktop 26.04 LTS. Nếu định dùng hằng ngày, nên chừa khoảng 60 GB trở lên cho ứng dụng và tài liệu. Chuẩn bị USB từ 8 GB và cắm sạc nếu dùng laptop. [Yêu cầu phần cứng](https://ubuntu.com/download/desktop) · [Chuẩn bị bộ cài](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/)
+- **Bản sao lưu.** Chép các tệp quan trọng trên máy và trên USB sang ổ ngoài hoặc dịch vụ lưu trữ đám mây. Mở thử vài tệp từ bản sao. Nếu giữ Windows có bật BitLocker, lưu khóa khôi phục ở nơi bạn có thể mở từ thiết bị khác. [Cách tìm khóa khôi phục BitLocker](https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key)
+- **Tệp cài đặt.** Tải **Ubuntu Desktop 26.04 LTS**, chọn bản **Intel or AMD 64-bit** (`amd64`). Bản cập nhật 26.04.1 LTS có tên tệp `ubuntu-26.04.1-desktop-amd64.iso`. [Tải Ubuntu Desktop](https://ubuntu.com/download/desktop)
+
+Nếu tải ISO trên Windows, bạn có thể kiểm tra tệp trước khi ghi USB. Ví dụ dưới đây dùng ISO 26.04.1 trong thư mục `Downloads`. Thay đường dẫn nếu bạn lưu ở nơi khác.
+
+```powershell
+Get-FileHash "$env:USERPROFILE\Downloads\ubuntu-26.04.1-desktop-amd64.iso" -Algorithm SHA256
+```
+
+Đối chiếu giá trị `Hash` với dòng có đúng tên tệp trong `SHA256SUMS` của Ubuntu. Hai chuỗi giống nhau thì có thể ghi USB. Nếu khác, tải lại ISO từ trang chính thức. Trên Linux, bạn cũng có thể tính mã này bằng `sha256sum` với đường dẫn đến tệp ISO. [Tệp kiểm tra của Ubuntu 26.04 LTS](https://releases.ubuntu.com/26.04/SHA256SUMS)
+
+## Tạo USB cài đặt
+
+**Thao tác ghi ISO sẽ xóa dữ liệu trên USB được chọn.** Đối chiếu tên và dung lượng USB trước khi xác nhận. Nếu đang cắm ổ sao lưu ngoài, bạn có thể rút ổ đó để tránh chọn nhầm.
+
+**Trên Windows**, cắm USB và mở Rufus. Ở **Device**, chọn USB. Bấm **SELECT** để mở tệp ISO, giữ thiết lập mặc định trong lần thử đầu tiên rồi bấm **START**. Nếu Rufus hỏi chế độ ghi, chọn **ISO Image mode**. Chờ trạng thái **READY** rồi đóng Rufus. [Tải Rufus](https://rufus.ie/) · [Hướng dẫn ghi USB của Canonical](https://ubuntu.com/desktop/docs/en/26.04/how-to/create-a-bootable-usb-stick/)
+
+**Trên Ubuntu**, mở **Disks**, chọn USB ở cột trái rồi chọn **Restore Disk Image…** trong menu của ổ. Mở tệp ISO và xác nhận ghi. **Trên macOS**, có thể dùng balenaEtcher để ghi USB cho chiếc PC sẽ cài Ubuntu. Đợi công cụ báo đã ghi xong rồi tháo USB an toàn. [Hướng dẫn cho Ubuntu và macOS](https://ubuntu.com/desktop/docs/en/26.04/how-to/create-a-bootable-usb-stick/)
+
+## Khởi động từ USB và dùng thử
+
+1. Cắm USB vào máy cần cài rồi khởi động lại. Ngay khi máy vừa bật, nhấn phím mở menu khởi động. `F12` khá phổ biến, nhưng tùy máy có thể là `Esc`, `F9` hoặc `F11`. Nếu chưa biết, tra phím **Boot Menu** theo model máy.
+2. Chọn USB trong menu. Với máy chạy UEFI, ưu tiên mục có chữ **UEFI** kèm tên USB nếu thấy hai mục cho cùng một thiết bị. Chọn **Try or Install Ubuntu** nếu menu tiếp theo hiện tùy chọn này.
+3. Chọn ngôn ngữ, thử bố cục bàn phím và kết nối mạng khi được hỏi. Khi bộ cài cho chọn, bấm **Try Ubuntu** để vào phiên dùng thử.
+4. Thử kết nối Wi-Fi, phát âm thanh, dùng touchpad và cắm màn hình rời nếu bạn thường dùng. Khi sẵn sàng, mở **Install Ubuntu** từ màn hình desktop. [Hướng dẫn dùng thử Ubuntu](https://ubuntu.com/desktop/docs/en/26.04/tutorial/try-ubuntu-desktop/)
+
+<figure>
+  <img src="/blog-assets/ubuntu-cho-nguoi-moi/try-or-install-ubuntu.png" alt="Màn hình bộ cài với hai tùy chọn Install Ubuntu và Try Ubuntu" width="2024" height="1464" loading="lazy" />
+  <figcaption className="text-center">Để dùng thử từ USB, chọn <strong>Try Ubuntu</strong> ở dòng dưới.</figcaption>
+</figure>
+
+Nếu menu khởi động chưa hiện USB, thử cổng USB khác và kiểm tra lại bước ghi ISO. Với PC dùng UEFI, nếu đã ghi bằng Rufus mà USB vẫn chưa khởi động được, Canonical hướng dẫn thử ghi lại với **GPT** và **UEFI (non CSM)**. [Thiết lập Rufus cho máy dùng UEFI](https://ubuntu.com/desktop/docs/en/26.04/how-to/create-a-bootable-usb-stick/#using-rufus)
+
+## Cài Ubuntu lên ổ đĩa
+
+Chọn **Interactive installation**. Ở màn hình chọn ứng dụng, **Default selection** đủ để bắt đầu. **Extended selection** cài thêm ứng dụng văn phòng và tiện ích. Ở màn hình kế tiếp, bạn có thể chọn cài phần mềm bên thứ ba cho đồ họa, Wi-Fi và các định dạng đa phương tiện. [Các màn hình trong bộ cài Ubuntu](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/#type-of-installation)
+
+Ở màn hình **Disk setup**, chọn theo mục đích của bạn.
+
+| Bạn muốn | Chọn trong bộ cài |
+| --- | --- |
+| Dành cả ổ đĩa đã chọn cho Ubuntu | **Erase disk and install Ubuntu** xóa hệ điều hành, phân vùng và dữ liệu trên ổ đó. Chỉ chọn khi đã kiểm tra đúng ổ và đã sao lưu. |
+| Giữ Windows và cài thêm Ubuntu trên cùng ổ | Chọn tùy chọn **Install Ubuntu alongside…** nếu bộ cài nhận ra Windows. Chọn dung lượng cho Ubuntu và kiểm tra phần dung lượng còn lại của Windows. |
+
+Nếu muốn giữ Windows mà mục cài song song chưa xuất hiện, hoặc bộ cài báo BitLocker hay Intel RST, hãy dừng ở bước chọn ổ. Khởi động lại vào Windows để kiểm tra tình trạng ổ đĩa và xử lý theo đúng cảnh báo. [BitLocker và cài song song](https://ubuntu.com/desktop/docs/en/26.04/reference/bitlocker-during-ubuntu-installation/) · [Xử lý Intel RST trên máy có Windows](https://ubuntu.com/desktop/docs/en/26.04/how-to/reconfigure-windows-to-use-ahci/)
+
+Nếu dành cả ổ cho Ubuntu, bộ cài có thể cho bạn mã hóa ổ bằng một cụm mật khẩu. Khi chọn cách này, hãy lưu cụm mật khẩu ở nơi an toàn ngoài máy vì bạn cần nó để mở khóa ổ lúc khởi động. [Các lựa chọn mã hóa ổ đĩa](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/#encrypt-your-data)
+
+1. Tạo tài khoản, đặt tên máy và chọn yêu cầu mật khẩu khi đăng nhập.
+2. Chọn múi giờ Việt Nam. Trên bản đồ, tìm **Ho Chi Minh City**.
+3. Ở màn hình xác nhận, xem lại tên và dung lượng ổ đích cùng danh sách phân vùng sẽ thay đổi. Khi các mục khớp với lựa chọn của bạn, bấm **Install**.
+4. Chờ cài xong, bấm **Restart Now**. Rút USB khi được nhắc, nhấn `Enter` rồi đăng nhập vào Ubuntu. [Các bước hoàn tất cài đặt](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/#ready-to-install)
+
+<figure>
+  <img src="/blog-assets/ubuntu-cho-nguoi-moi/ready-to-install.png" alt="Màn hình Ready to install liệt kê kiểu cài, tên ổ đích, mã hóa và các phân vùng" width="2024" height="1464" loading="lazy" />
+  <figcaption className="text-center">Ảnh minh họa cho kiểu cài dùng cả ổ đĩa. Kiểm tra mục <strong>Installation disk</strong> và <strong>Partitions</strong> trước khi bấm <strong>Install</strong>.</figcaption>
+</figure>
+
+Nếu cài song song, menu khởi động thường sẽ cho chọn Ubuntu hoặc **Windows Boot Manager**. Nếu máy vào thẳng một hệ điều hành, bạn có thể thử chọn hệ còn lại trong **Boot Menu** của máy.
+
+## Cấu hình sau lần đăng nhập đầu tiên
+
+### Cập nhật hệ thống
+
+Kết nối mạng rồi mở **Software Updater** từ menu ứng dụng. Nếu có bản cập nhật, bấm **Install Now** để cài.
+
+<figure>
+  <img src="/blog-assets/ubuntu-cho-nguoi-moi/software-updater.png" alt="Software Updater hiển thị dung lượng tải và nút Install Now" width="1290" height="558" loading="lazy" />
+  <figcaption className="text-center">Mở <strong>Details of updates</strong> để xem các gói sắp được cập nhật.</figcaption>
+</figure>
+
+Bạn cũng có thể cập nhật từ Terminal. Nhấn `Ctrl` + `Alt` + `T` để mở Terminal và chạy lệnh sau.
+
+```bash
+sudo apt update && sudo apt upgrade
+```
+
+`apt update` làm mới danh sách gói từ kho phần mềm. Dấu `&&` chạy tiếp `apt upgrade` khi bước đầu thành công. Nếu có bản cập nhật, đọc danh sách rồi xác nhận cài. `sudo` chạy lệnh với quyền quản trị. Khi Terminal hỏi mật khẩu, nhập mật khẩu tài khoản của bạn rồi nhấn `Enter`. Ký tự mật khẩu được ẩn lúc nhập. Khởi động lại nếu hệ thống yêu cầu. [Cập nhật Ubuntu Desktop](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/#don-t-forget-to-update) · [Cách APT quản lý gói](https://ubuntu.com/server/docs/how-to/software/package-management/)
+
+### Kiểm tra mạng, màn hình và âm thanh
+
+Trong **Settings**, vào **Wi-Fi** để kết nối mạng, **Displays** để chỉnh độ phân giải và tỉ lệ hiển thị, **Sound** để chọn đúng loa và micro. Bạn có thể tìm **Date & Time** từ menu ứng dụng để kiểm tra múi giờ và bật đồng bộ giờ tự động.
+
+Nếu máy dùng NVIDIA và cần trình điều khiển của hãng, Ubuntu có công cụ chọn phiên bản phù hợp với phần cứng.
+
+```bash
+sudo ubuntu-drivers install --recommended
+```
+
+Khởi động lại sau khi cài. Nếu quá trình cài trình điều khiển đã yêu cầu bạn đặt mật khẩu cho Secure Boot, màn hình **Enroll MOK** có thể xuất hiện khi khởi động lại. Dùng mật khẩu vừa đặt để xác nhận đăng ký khóa cho trình điều khiển. [Cài trình điều khiển NVIDIA](https://ubuntu.com/desktop/docs/en/26.04/how-to/graphics/install-nvidia-drivers/) · [Ubuntu và Secure Boot](https://documentation.ubuntu.com/security/security-features/platform-protections/secure-boot/)
+
+### Bật gõ tiếng Việt
+
+**Fcitx5 Lotus** là bộ gõ tiếng Việt hỗ trợ Telex và VNI. Các lệnh dưới đây dùng kho APT của dự án Lotus dành cho Ubuntu 26.04 LTS (`resolute`) trên máy Intel/AMD 64-bit.
+
+```bash
+sudo apt install curl gpg im-config fcitx5-config-qt
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://fcitx5-lotus.pages.dev/pubkey.gpg \
+  | sudo gpg --batch --yes --dearmor -o /etc/apt/keyrings/fcitx5-lotus.gpg
+echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/fcitx5-lotus.gpg] https://fcitx5-lotus.pages.dev/apt/resolute resolute main' \
+  | sudo tee /etc/apt/sources.list.d/fcitx5-lotus.list >/dev/null
+sudo apt update && sudo apt install fcitx5-lotus
+```
+
+Bật dịch vụ Lotus cho tài khoản hiện tại để dùng chế độ gõ trực tiếp. Chạy `im-config`, chọn **fcitx5** trong cửa sổ cấu hình rồi khởi động lại máy. [Hướng dẫn của Fcitx5 Lotus](https://lotusinputmethod.github.io/) · [Thiết lập Fcitx 5 trên Ubuntu](https://fcitx-im.org/wiki/Setup_Fcitx_5)
+
+```bash
+sudo systemctl enable "fcitx5-lotus-server@$(id -un).service"
+im-config
+```
+
+1. Sau khi đăng nhập, mở **Fcitx5 Configuration** hoặc chạy `fcitx5-configtool`. Tìm **Lotus** ở cột bên phải, bấm mũi tên sang trái để thêm rồi bấm **Apply**. Nếu chưa thấy Lotus, bỏ chọn **Only Show Current Language** để hiển thị bộ gõ tiếng Việt. [Công cụ cấu hình Fcitx 5](https://fcitx-im.org/wiki/Configtool_(Fcitx_5))
+2. Mở cài đặt Lotus bằng `fcitx5-lotus-settings`. Vào **General → Input Method** và chọn **Telex** hoặc **VNI**. [Các kiểu gõ của Lotus](https://lotusinputmethod.github.io/)
+3. Mở trình soạn thảo, nhấn `Ctrl` + `Space` để bật bộ gõ rồi thử `tieengs vieejt` nếu chọn Telex. Kết quả mong đợi là `tiếng việt`. Nếu phím tắt trên máy khác, xem mục **Global Options** trong Fcitx5 Configuration.
+
+## Cài ứng dụng và làm quen với Terminal
+
+Nhấn `Super` rồi gõ tên để mở ứng dụng. **Files** là trình quản lý tệp. Mục **Home** chứa các thư mục cá nhân như `Documents` và `Downloads`. Trong Terminal, ký hiệu `~` cũng trỏ đến thư mục Home của bạn.
+
+Để thử vài lệnh, mở Terminal và chạy từng dòng. Tất cả tệp của bài tập nằm trong thư mục `thuc-hanh-ubuntu` bên trong Home.
+
+```bash
+mkdir -p ~/thuc-hanh-ubuntu
+cd ~/thuc-hanh-ubuntu
+pwd
+touch ghi-chu.txt
+cp -i ghi-chu.txt ban-sao.txt
+ls -lh
+```
+
+`mkdir` tạo thư mục, `cd` chuyển đến đó và `pwd` in đường dẫn hiện tại. `touch` tạo tệp rỗng nếu tệp chưa có. `cp -i` tạo bản sao và hỏi trước khi ghi đè tệp đích. `ls -lh` liệt kê chi tiết, gồm tên và kích thước. Bạn sẽ thấy `ghi-chu.txt` và `ban-sao.txt` trong kết quả. [Hướng dẫn dòng lệnh của Ubuntu](https://ubuntu.com/desktop/docs/en/26.04/tutorial/the-linux-command-line-for-beginners/)
+
+Để cài ứng dụng có giao diện, mở **App Center**, tìm ứng dụng như LibreOffice hoặc VLC rồi bấm cài đặt. [Cách cài ứng dụng trên Ubuntu Desktop](https://ubuntu.com/desktop/docs/en/26.04/how-to/software/install-an-application/)
+
+Với công cụ dòng lệnh có trong kho Ubuntu, bạn có thể dùng `apt install`. Ví dụ, cài `tree` rồi dùng nó để xem thư mục vừa tạo.
+
+```bash
+sudo apt install tree
+tree ~/thuc-hanh-ubuntu
+```
+
+## Kiểm tra trước khi dùng hằng ngày
+
+- Mở một trang web, gọi thử bằng micro nếu bạn hay họp trực tuyến, và gõ vài câu tiếng Việt trong ứng dụng bạn dùng thường xuyên.
+- Chạy `df -h /` để xem ổ hệ thống còn trống bao nhiêu. Nếu cài song song, khởi động lại và thử vào cả Ubuntu lẫn Windows trước khi chuyển công việc sang Ubuntu.
+- Chép tài liệu mới sang ổ sao lưu định kỳ và thỉnh thoảng mở thử một tệp từ bản sao. Khi cần cập nhật hệ thống, bạn có thể mở lại **Software Updater**.
+
+Ảnh bìa và ảnh trong bài © 2026 Canonical Ltd. [Tài liệu Ubuntu Desktop 26.04 LTS](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

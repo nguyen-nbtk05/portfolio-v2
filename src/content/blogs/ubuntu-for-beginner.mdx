@@ -1,0 +1,162 @@
+---
+title: "A beginner’s guide to installing and setting up Ubuntu"
+excerpt: "Create an Ubuntu USB installer, choose how to install it, and set up your desktop for everyday use, from the first system update to Vietnamese typing."
+category: "Linux"
+date: "2026-12-05"
+thumbnail: "/blog-assets/ubuntu-cho-nguoi-moi/thumbnail.jpg"
+---
+
+You can try Ubuntu from a USB drive to check your Wi-Fi, sound, and accessories before you install it. This guide uses **Ubuntu Desktop 26.04 LTS** on a 64-bit Intel or AMD PC or laptop. The names of buttons and settings match the English interface.
+
+## Before you install
+
+- **Computer and USB drive.** Canonical lists a 2 GHz dual-core processor, 6 GB of RAM, and 25 GB of free storage for Ubuntu Desktop 26.04 LTS. If you plan to use it daily, set aside around 60 GB or more for apps and files. Have an 8 GB or larger USB drive ready and plug in your laptop if you’re using one. [System requirements](https://ubuntu.com/download/desktop) · [Installation preparation](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/)
+- **Backups.** Copy important files from both your computer and the USB drive to an external drive or cloud storage. Open a few files from the backup to check it. If you plan to keep Windows and BitLocker is enabled, save the recovery key somewhere you can reach from another device. [Find your BitLocker recovery key](https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key)
+- **Installer file.** Download **Ubuntu Desktop 26.04 LTS** for **Intel or AMD 64-bit** (`amd64`). The 26.04.1 LTS point release is named `ubuntu-26.04.1-desktop-amd64.iso`. [Download Ubuntu Desktop](https://ubuntu.com/download/desktop)
+
+On Windows, you can check the ISO before writing it to USB. This example uses the 26.04.1 ISO in `Downloads`. Change the path if you saved it somewhere else.
+
+```powershell
+Get-FileHash "$env:USERPROFILE\Downloads\ubuntu-26.04.1-desktop-amd64.iso" -Algorithm SHA256
+```
+
+Compare the `Hash` value with the line for your exact filename in Ubuntu’s `SHA256SUMS` file. If the two values match, you can write the ISO to USB. If they differ, download the ISO again from Ubuntu. On Linux, use `sha256sum` followed by the path to the ISO to calculate the same value. [Ubuntu 26.04 LTS checksums](https://releases.ubuntu.com/26.04/SHA256SUMS)
+
+## Create a bootable USB drive
+
+**Writing the ISO erases the selected USB drive.** Check its name and capacity before confirming. If your backup drive is plugged in, you can unplug it to avoid selecting it by mistake.
+
+**On Windows**, plug in the USB drive and open Rufus. Choose the drive under **Device** and click **SELECT** to open the ISO. Keep the default settings for the first attempt, then click **START**. If Rufus asks how to write the image, choose **ISO Image mode**. Wait for the status to say **READY**, then close Rufus. [Download Rufus](https://rufus.ie/) · [Canonical’s USB creation guide](https://ubuntu.com/desktop/docs/en/26.04/how-to/create-a-bootable-usb-stick/)
+
+**On Ubuntu**, open **Disks**, select the USB drive in the sidebar, and choose **Restore Disk Image…** from the drive menu. Open the ISO and confirm. **On macOS**, you can use balenaEtcher to prepare the USB drive for the PC where you’ll install Ubuntu. Wait for the tool to finish, then eject the drive. [USB instructions for Ubuntu and macOS](https://ubuntu.com/desktop/docs/en/26.04/how-to/create-a-bootable-usb-stick/)
+
+## Boot from USB and try Ubuntu
+
+1. Plug the USB drive into the target computer and restart it. Press the boot menu key as the computer starts. `F12` is common, but some models use `Esc`, `F9`, or `F11`. Look up the **Boot Menu** key for your model if you’re unsure.
+2. Select the USB drive. On a UEFI computer, choose the entry marked **UEFI** if the same drive appears twice. Select **Try or Install Ubuntu** if it appears in the next menu.
+3. Choose your language, test the keyboard layout, and connect to the network when prompted. When the installer offers a choice, select **Try Ubuntu** to start the live session.
+4. Connect to Wi-Fi, play some audio, and test the touchpad or external monitor you normally use. When you’re ready to proceed, open **Install Ubuntu** from the desktop. [Try Ubuntu Desktop](https://ubuntu.com/desktop/docs/en/26.04/tutorial/try-ubuntu-desktop/)
+
+<figure>
+  <img src="/blog-assets/ubuntu-cho-nguoi-moi/try-or-install-ubuntu.png" alt="The Ubuntu installer offers Install Ubuntu and Try Ubuntu" width="2024" height="1464" loading="lazy" />
+  <figcaption className="text-center">To start a live session from USB, choose <strong>Try Ubuntu</strong> on the second row.</figcaption>
+</figure>
+
+If the USB drive is missing from the boot menu, try another USB port and check that the ISO was written successfully. On a UEFI PC, if a drive written with Rufus still fails to boot, Canonical suggests writing it again with **GPT** and **UEFI (non CSM)**. [Rufus settings for UEFI](https://ubuntu.com/desktop/docs/en/26.04/how-to/create-a-bootable-usb-stick/#using-rufus)
+
+## Install Ubuntu on your drive
+
+Choose **Interactive installation**. On the applications screen, **Default selection** gives you the essentials. **Extended selection** adds office apps and utilities. On the next screen, you can choose to install third-party software for graphics, Wi-Fi, and additional media formats. [Ubuntu installer options](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/#type-of-installation)
+
+At **Disk setup**, choose the option that fits how you want to use the drive.
+
+| Your goal | Which option to use |
+| --- | --- |
+| Use the whole selected drive for Ubuntu | **Erase disk and install Ubuntu** removes operating systems, partitions, and data from that drive. Choose this only after verifying the drive and backing up your files. |
+| Keep Windows and put Ubuntu on the same drive | Choose **Install Ubuntu alongside…** if the installer detects Windows. Allocate space to Ubuntu and check how much space remains for Windows. |
+
+If you want to keep Windows and the alongside option is missing, or if the installer reports BitLocker or Intel RST, pause at disk setup. Boot back into Windows to check the drive and follow Canonical’s instructions for the warning you saw. [BitLocker and dual boot](https://ubuntu.com/desktop/docs/en/26.04/reference/bitlocker-during-ubuntu-installation/) · [Intel RST on a Windows PC](https://ubuntu.com/desktop/docs/en/26.04/how-to/reconfigure-windows-to-use-ahci/)
+
+If you dedicate a whole drive to Ubuntu, the installer can offer passphrase-based encryption. Keep a copy of the passphrase somewhere secure outside the computer, since you’ll need it to unlock the drive at startup. [Disk encryption options](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/#encrypt-your-data)
+
+1. Create your account, name the computer, and choose to require your password at sign-in.
+2. Select your time zone. For Vietnam, look for **Ho Chi Minh City** on the map.
+3. On the confirmation screen, review the installation drive and the partitions that will change. Click **Install** once they match your choices.
+4. When installation finishes, click **Restart Now**. Remove the USB drive when prompted, press `Enter`, and sign in to Ubuntu. [Finish installing Ubuntu](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/#ready-to-install)
+
+<figure>
+  <img src="/blog-assets/ubuntu-cho-nguoi-moi/ready-to-install.png" alt="The Ready to install screen lists the installation type, drive, encryption, and partitions" width="2024" height="1464" loading="lazy" />
+  <figcaption className="text-center">This example uses the whole drive. Check <strong>Installation disk</strong> and <strong>Partitions</strong> before clicking <strong>Install</strong>.</figcaption>
+</figure>
+
+On a dual-boot setup, the startup menu usually lets you choose Ubuntu or **Windows Boot Manager**. If the computer goes straight into one system, try selecting the other from the computer’s **Boot Menu**.
+
+## Set up Ubuntu after your first sign-in
+
+### Update the system
+
+Connect to the internet and open **Software Updater** from the app menu. If updates are available, click **Install Now**.
+
+<figure>
+  <img src="/blog-assets/ubuntu-cho-nguoi-moi/software-updater.png" alt="Software Updater shows the download size and the Install Now button" width="1290" height="558" loading="lazy" />
+  <figcaption className="text-center">Expand <strong>Details of updates</strong> to see which packages will be updated.</figcaption>
+</figure>
+
+You can also update from Terminal. Press `Ctrl` + `Alt` + `T` to open it and run this command.
+
+```bash
+sudo apt update && sudo apt upgrade
+```
+
+`apt update` refreshes the list of available packages. `&&` runs `apt upgrade` once the first step succeeds. If there are updates, review the list and confirm. `sudo` runs a command with administrator privileges. When prompted, enter your account password and press `Enter`. Terminal hides the characters as you type. Restart if Ubuntu asks you to. [Update Ubuntu Desktop](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/#don-t-forget-to-update) · [How APT manages packages](https://ubuntu.com/server/docs/how-to/software/package-management/)
+
+### Check networking, displays, and sound
+
+In **Settings**, use **Wi-Fi** to join a network, **Displays** to adjust resolution and scaling, and **Sound** to pick the speakers and microphone you want to use. Search for **Date & Time** in the app menu to check your time zone and turn on automatic time synchronization.
+
+If you have an NVIDIA GPU and need NVIDIA’s driver, Ubuntu can select the appropriate version for your hardware.
+
+```bash
+sudo ubuntu-drivers install --recommended
+```
+
+Restart after installing the driver. If the driver setup asked you to create a Secure Boot password, you may see **Enroll MOK** on restart. Use the password you just set to confirm enrollment of the driver’s signing key. [Install NVIDIA drivers on Ubuntu](https://ubuntu.com/desktop/docs/en/26.04/how-to/graphics/install-nvidia-drivers/) · [Ubuntu and Secure Boot](https://documentation.ubuntu.com/security/security-features/platform-protections/secure-boot/)
+
+### Enable Vietnamese typing
+
+**Fcitx5 Lotus** is a Vietnamese input method that supports Telex and VNI. These commands use the Lotus project’s APT repository for Ubuntu 26.04 LTS (`resolute`) on a 64-bit Intel or AMD computer.
+
+```bash
+sudo apt install curl gpg im-config fcitx5-config-qt
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://fcitx5-lotus.pages.dev/pubkey.gpg \
+  | sudo gpg --batch --yes --dearmor -o /etc/apt/keyrings/fcitx5-lotus.gpg
+echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/fcitx5-lotus.gpg] https://fcitx5-lotus.pages.dev/apt/resolute resolute main' \
+  | sudo tee /etc/apt/sources.list.d/fcitx5-lotus.list >/dev/null
+sudo apt update && sudo apt install fcitx5-lotus
+```
+
+Enable the Lotus service for your account to use direct typing. Run `im-config`, select **fcitx5** in the configuration dialog, and then restart your computer. [Fcitx5 Lotus installation guide](https://lotusinputmethod.github.io/) · [Fcitx 5 setup on Ubuntu](https://fcitx-im.org/wiki/Setup_Fcitx_5)
+
+```bash
+sudo systemctl enable "fcitx5-lotus-server@$(id -un).service"
+im-config
+```
+
+1. After signing in, open **Fcitx5 Configuration** or run `fcitx5-configtool`. Find **Lotus** in the right pane, click the left arrow to add it, and click **Apply**. If Lotus is missing, clear **Only Show Current Language** to show Vietnamese input methods. [Fcitx 5 configuration tool](https://fcitx-im.org/wiki/Configtool_(Fcitx_5))
+2. Open Lotus settings with `fcitx5-lotus-settings`. Under **General → Input Method**, select **Telex** or **VNI**. [Lotus input methods](https://lotusinputmethod.github.io/)
+3. Open a text editor, press `Ctrl` + `Space` to activate the input method, and type `tieengs vieejt` if you chose Telex. You should see `tiếng việt`. If your shortcut differs, check **Global Options** in Fcitx5 Configuration.
+
+## Install apps and get comfortable with Terminal
+
+Press `Super` and type the name of an app to open it. **Files** is the file manager. Its **Home** location contains your personal folders, such as `Documents` and `Downloads`. In Terminal, `~` also points to your home directory.
+
+To try a few commands, open Terminal and run each line in order. This exercise puts both files in `ubuntu-practice` inside your home directory.
+
+```bash
+mkdir -p ~/ubuntu-practice
+cd ~/ubuntu-practice
+pwd
+touch notes.txt
+cp -i notes.txt notes-copy.txt
+ls -lh
+```
+
+`mkdir` creates the directory, `cd` moves you into it, and `pwd` shows your current path. `touch` creates an empty file if it doesn’t exist yet. `cp -i` copies the file and asks before overwriting an existing destination. `ls -lh` shows details such as names and sizes. You should see both `notes.txt` and `notes-copy.txt` in the output. [Ubuntu’s command-line tutorial](https://ubuntu.com/desktop/docs/en/26.04/tutorial/the-linux-command-line-for-beginners/)
+
+For desktop apps, open **App Center**, search for something like LibreOffice or VLC, and click install. [Install an app on Ubuntu Desktop](https://ubuntu.com/desktop/docs/en/26.04/how-to/software/install-an-application/)
+
+For command-line tools in the Ubuntu repositories, use `apt install`. Try installing `tree` and running it on your practice directory.
+
+```bash
+sudo apt install tree
+tree ~/ubuntu-practice
+```
+
+## Before you start using Ubuntu every day
+
+- Open a website, test your microphone if you use video calls, and type a few sentences in your usual apps to check the input method.
+- Run `df -h /` to see how much space is available on the system drive. If you set up dual boot, restart and test both Ubuntu and Windows before moving your work over.
+- Copy new documents to your backup drive regularly and occasionally open a file from the copy. Use **Software Updater** to check for system updates.
+
+Cover and screenshots © 2026 Canonical Ltd. [Ubuntu Desktop 26.04 LTS documentation](https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
