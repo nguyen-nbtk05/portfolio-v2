@@ -8,6 +8,7 @@ import Profile from "@/components/sections/Profile";
 import Navbar from "@/components/layout/Navbar";
 import { getProfile } from "@/lib/content";
 import { localizedPath, type Locale } from "@/lib/i18n";
+import { messages } from "@/lib/messages";
 import {
   GTAG_ID,
   SITE_URL,
@@ -53,7 +54,7 @@ export default function SiteLayout({ children, locale }: { children: React.React
   return (
     <html lang={locale} suppressHydrationWarning>
       <body className={`${hankenGrotesk.variable} ${caveat.variable}`}>
-        <Providers>
+        <Providers splashLabel={messages[locale].loading}>
           <div className="flex min-h-screen flex-col bg-white text-gray-900 transition-colors duration-300 dark:bg-[#0A0A0A] dark:text-gray-100">
             <div className="flex-1 sm:px-6 lg:px-16">
               <div className="flex min-h-screen flex-col border-x border-solid border-gray-200 bg-white transition-colors duration-300 dark:border-[#1F1F1F] dark:bg-[#0A0A0A] lg:flex-row">

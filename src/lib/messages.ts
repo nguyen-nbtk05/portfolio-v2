@@ -107,6 +107,7 @@ const en = {
   },
   openDemo: "Open Live Demo",
   closeDialog: "Close dialog",
+  loading: "Loading",
 };
 
 const vi: typeof en = {
@@ -216,6 +217,7 @@ const vi: typeof en = {
   },
   openDemo: "Mở bản demo",
   closeDialog: "Đóng hộp thoại",
+  loading: "Đang tải",
 };
 
 export const messages: Record<Locale, typeof en> = { en, vi };

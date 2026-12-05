@@ -5,6 +5,7 @@ import { ThemeProvider, useTheme } from "next-themes";
 import { ReactLenis, useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
 import { unlocalizedPath } from "@/lib/i18n";
+import SplashScreen from "./SplashScreen";
 
 let previousScrollPath: string | undefined;
 const noSubscription = () => () => {};
@@ -39,7 +40,7 @@ function ScrollManager() {
   return null;
 }
 
-export default function Providers({ children }: { children: ReactNode }) {
+export default function Providers({ children, splashLabel }: { children: ReactNode; splashLabel: string }) {
   // The bootstrap runs in the server HTML. Locale changes remount the provider in the same document.
   const isInitialHtml = useSyncExternalStore(noSubscription, () => false, () => true);
 
@@ -53,6 +54,7 @@ export default function Providers({ children }: { children: ReactNode }) {
     >
       <RestoreDocumentTheme />
       <ReactLenis root>
+        <SplashScreen label={splashLabel} isInitialHtml={isInitialHtml} />
         <ScrollManager />
         {children}
       </ReactLenis>
