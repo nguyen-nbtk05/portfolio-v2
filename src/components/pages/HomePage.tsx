@@ -6,21 +6,22 @@ import Projects from "@/components/sections/Projects";
 import Education from "@/components/sections/Education";
 import Contact from "@/components/sections/Contact";
 import GithubGraphLazy from "@/components/sections/GithubGraphLazy";
+import type { Locale } from "@/lib/i18n";
 
-export default function HomePage() {
-  const projects = getProjects();
+export default function HomePage({ locale }: { locale: Locale }) {
+  const projects = getProjects(locale);
 
   return (
     <>
       <div className="block pt-20 lg:hidden lg:pt-0">
-        <Profile />
+        <Profile locale={locale} />
       </div>
-      <Header />
-      <Skills projects={projects} />
-      <Projects projects={projects} />
-      <GithubGraphLazy />
-      <Education />
-      <Contact />
+      <Header locale={locale} />
+      <Skills locale={locale} projects={projects} />
+      <Projects locale={locale} projects={projects} />
+      <GithubGraphLazy locale={locale} />
+      <Education locale={locale} />
+      <Contact locale={locale} />
     </>
   );
 }

@@ -49,7 +49,7 @@ export const UnderlineDoodle = ({
   </span>
 );
 
-export const ResumeHighlightDoodle = () => (
+export const ResumeHighlightDoodle = ({ label }: { label: string }) => (
   <div className="absolute left-[65px] top-[-35px] select-none pointer-events-none w-36 h-16">
     <svg viewBox="0 0 130 60" className="w-full h-full fill-none stroke-amber-500 dark:stroke-amber-400 stroke-[2.5px] overflow-visible">
 
@@ -64,7 +64,7 @@ export const ResumeHighlightDoodle = () => (
         }}
         transform="rotate(-4 65 18)"
       >
-        View resume
+        {label}
       </text>
 
       <path

@@ -178,6 +178,7 @@ function getThemeTransitionClipPaths(
 
 export const AnimatedThemeToggler = ({
   className,
+  children,
   duration = 1000,
   variant,
   fromCenter = false,
@@ -369,8 +370,8 @@ export const AnimatedThemeToggler = ({
       className={className}
       {...props}
     >
-      {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-      <span className="sr-only">Toggle theme</span>
+      {children ?? (isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />)}
+      <span className="sr-only">{props["aria-label"] ?? "Toggle theme"}</span>
     </button>
   )
 }

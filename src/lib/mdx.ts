@@ -1,4 +1,5 @@
 import type { Root } from "hast";
+import { createElement } from "react";
 import { toString } from "hast-util-to-string";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -6,6 +7,8 @@ import rehypeSlug from "rehype-slug";
 import rehypePrettyCode, { type Options as PrettyCodeOptions } from "rehype-pretty-code";
 import { visit } from "unist-util-visit";
 import { CodeBlock } from "@/components/ui/CodeBlock";
+import type { Locale } from "./i18n";
+import { messages } from "./messages";
 
 export type BlogHeading = {
   id: string;
@@ -18,8 +21,9 @@ const prettyCodeOptions: PrettyCodeOptions = {
   keepBackground: false,
 };
 
-export async function compileBlogMdx(source: string) {
+export async function compileBlogMdx(source: string, locale: Locale, contentLocale: Locale) {
   const headings: BlogHeading[] = [];
+  const text = messages[contentLocale].blog;
 
   function collectHeadings() {
     return (tree: Root) => {
@@ -39,10 +43,14 @@ export async function compileBlogMdx(source: string) {
 
   const { content } = await compileMDX({
     source,
-    components: { pre: CodeBlock },
+    components: { pre: (props) => createElement(CodeBlock, { ...props, locale }) },
     options: {
       mdxOptions: {
         remarkPlugins: [remarkGfm],
+        remarkRehypeOptions: {
+          footnoteLabel: text.footnotes,
+          footnoteBackLabel: text.footnoteBack,
+        },
         rehypePlugins: [rehypeSlug, collectHeadings, [rehypePrettyCode, prettyCodeOptions]],
       },
     },

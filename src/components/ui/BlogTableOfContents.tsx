@@ -4,8 +4,15 @@ import { useEffect, useId, useState, type MouseEvent } from "react";
 import { useLenis } from "lenis/react";
 import { RiArrowDownSLine, RiListUnordered } from "@remixicon/react";
 import type { BlogHeading } from "@/lib/mdx";
+import type { Locale } from "@/lib/i18n";
+import { messages } from "@/lib/messages";
 
-export default function BlogTableOfContents({ headings }: { headings: BlogHeading[] }) {
+export default function BlogTableOfContents({ headings, locale, contentLocale }: {
+  headings: BlogHeading[];
+  locale: Locale;
+  contentLocale: Locale;
+}) {
+  const text = messages[locale].blog;
   const lenis = useLenis();
   const linksId = useId();
   const [expanded, setExpanded] = useState(false);
@@ -48,13 +55,13 @@ export default function BlogTableOfContents({ headings }: { headings: BlogHeadin
 
   return (
     <aside className="min-w-0 lg:order-last lg:sticky lg:top-24">
-      <nav aria-label="On this page" className="rounded-md border border-gray-200 bg-white dark:border-[#1F1F1F] dark:bg-[#0A0A0A]">
+      <nav aria-label={text.contents} className="rounded-md border border-gray-200 bg-white dark:border-[#1F1F1F] dark:bg-[#0A0A0A]">
         <div className="relative flex min-h-11 items-center gap-2 px-4 text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400">
           <RiListUnordered size={16} aria-hidden="true" />
-          <h2>On this page</h2>
+          <h2>{text.contents}</h2>
           <button
             type="button"
-            aria-label="Toggle table of contents"
+            aria-label={text.toggleContents}
             aria-controls={linksId}
             aria-expanded={expanded}
             onClick={() => setExpanded((open) => !open)}
@@ -73,7 +80,7 @@ export default function BlogTableOfContents({ headings }: { headings: BlogHeadin
           className={`grid transition-[grid-template-rows,visibility] duration-200 ease-out motion-reduce:transition-none lg:visible lg:grid-rows-[1fr] ${expanded ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}
         >
           <div className="min-h-0 overflow-hidden">
-            <ul data-lenis-prevent className="max-h-[45vh] space-y-1 overflow-y-auto overscroll-contain px-2 pb-2 lg:max-h-[calc(100dvh-10rem)]">
+            <ul lang={contentLocale} data-lenis-prevent className="max-h-[45vh] space-y-1 overflow-y-auto overscroll-contain px-2 pb-2 lg:max-h-[calc(100dvh-10rem)]">
               {headings.map(({ id, level, title }) => (
                 <li key={id} style={{ marginInlineStart: Math.min(level - topLevel, 3) * 12 }}>
                   <a

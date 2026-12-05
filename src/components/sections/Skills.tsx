@@ -11,10 +11,13 @@ import {
   RiSparklingLine,
 } from "@remixicon/react";
 import type { Project } from "@/lib/types";
+import type { Locale } from "@/lib/i18n";
+import { messages } from "@/lib/messages";
+import { usePageEntranceAnimation } from "@/components/layout/PageTemplate";
 import { normalizeTechStack } from "../ui/Cards";
 import Magnetic from "../ui/Magnetic";
 import Modal from "../ui/Modal";
-import { skillsData, type Skill } from "@/data/skills";
+import { skillCategoriesVi, skillsData, type Skill } from "@/data/skills";
 
 const categoryVariants = {
   hidden: { opacity: 0, x: -20 },
@@ -30,7 +33,9 @@ const skillVariants = {
   visible: { opacity: 1, y: 0, scale: 1 },
 };
 
-function SkillCard({ name, icon, iconDark, onClick }: { name: string; icon: string; iconDark?: string; onClick: () => void }) {
+function SkillCard({ name, icon, iconDark, locale, onClick }: Pick<Skill, "name" | "icon" | "iconDark"> & { locale: Locale; onClick: () => void }) {
+  const text = messages[locale].skills;
+
   return (
     <motion.div
       variants={skillVariants}
@@ -47,12 +52,12 @@ function SkillCard({ name, icon, iconDark, onClick }: { name: string; icon: stri
           onClick();
         }
       }}
-      aria-label={`View details for ${name}`}
+      aria-label={text.view(name)}
       className="group relative flex min-h-11 cursor-pointer items-center gap-2 overflow-hidden rounded-md border border-solid border-gray-200 bg-white px-3 py-2 shadow-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:border-[#1F1F1F] dark:bg-[#0D0D0D] sm:gap-3 sm:px-4 sm:py-2.5"
     >
       <motion.img
         src={icon}
-        alt={`${name} logo`}
+        alt={text.logo(name)}
         className={`h-5 w-5 shrink-0 object-contain sm:h-6 sm:w-6 ${iconDark ? "dark:hidden" : ""}`}
         whileHover={{ rotate: 6, scale: 1.08 }}
         transition={{ type: "spring", stiffness: 300, damping: 18 }}
@@ -60,7 +65,7 @@ function SkillCard({ name, icon, iconDark, onClick }: { name: string; icon: stri
       {iconDark ? (
         <motion.img
           src={iconDark}
-          alt={`${name} logo`}
+          alt={text.logo(name)}
           className="hidden h-5 w-5 shrink-0 object-contain dark:block sm:h-6 sm:w-6"
           whileHover={{ rotate: 6, scale: 1.08 }}
           transition={{ type: "spring", stiffness: 300, damping: 18 }}
@@ -100,23 +105,30 @@ function getRelatedProjects(projects: Project[], skillName: string): Project[] {
   });
 }
 
-export default function Skills({ projects }: { projects: Project[] }) {
+export default function Skills({ projects, locale }: { projects: Project[]; locale: Locale }) {
+  const animateEntrance = usePageEntranceAnimation();
   const [selectedSkill, setSelectedSkill] = useState<(Skill & { category: string }) | null>(null);
   const activeRelatedProjects = selectedSkill ? getRelatedProjects(projects, selectedSkill.name) : [];
+  const copy = messages[locale];
+  const text = copy.skills;
+  const groups = Object.entries(skillsData).map(([category, skills]) => ({
+    category: locale === "vi" ? skillCategoriesVi[category] ?? category : category,
+    skills,
+  }));
 
   return (
     <div className="flex w-full flex-col gap-4 bg-white px-4 py-4 transition-colors duration-300 dark:bg-[#0A0A0A] sm:px-8">
       <div className="flex items-center gap-3 sm:gap-4">
-        <h1 className="text-sm font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 sm:text-lg">Technical Skills</h1>
+        <h1 className="text-sm font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 sm:text-lg">{text.heading}</h1>
         <div className="h-[1px] flex-grow bg-gray-100 dark:bg-[#1F1F1F]" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
-        {Object.entries(skillsData).map(([category, skills], catIndex) => (
+        {groups.map(({ category, skills }, catIndex) => (
           <motion.div
             key={category}
             variants={categoryVariants}
-            initial="hidden"
+            initial={animateEntrance ? "hidden" : false}
             whileInView="visible"
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: catIndex * 0.1 }}
@@ -130,6 +142,7 @@ export default function Skills({ projects }: { projects: Project[] }) {
                     name={skill.name}
                     icon={skill.icon}
                     iconDark={skill.iconDark}
+                    locale={locale}
                     onClick={() => setSelectedSkill({ ...skill, category })}
                   />
                 </Magnetic>
@@ -140,7 +153,7 @@ export default function Skills({ projects }: { projects: Project[] }) {
       </div>
 
       {selectedSkill && (
-        <Modal label={`${selectedSkill.name} Details`} onClose={() => setSelectedSkill(null)} maxWidth="max-w-4xl">
+        <Modal label={text.details(selectedSkill.name)} closeLabel={copy.closeDialog} onClose={() => setSelectedSkill(null)} maxWidth="max-w-4xl">
           <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:flex-row md:overflow-hidden">
             <div className="flex flex-col border-b border-gray-100 bg-gray-50/50 p-6 dark:border-[#1F1F1F] dark:bg-[#050505]/45 md:w-1/2 md:overflow-y-auto md:border-b-0 md:border-r md:p-8">
               <div className="mb-6 flex items-start gap-3 pr-8 md:items-center md:gap-4 md:pr-0">
@@ -148,7 +161,7 @@ export default function Skills({ projects }: { projects: Project[] }) {
                   {/* Simple Icons serves SVGs from URLs without a .svg extension. */}
                   <Image
                     src={selectedSkill.icon}
-                    alt={`${selectedSkill.name} logo`}
+                    alt={text.logo(selectedSkill.name)}
                     width={40}
                     height={40}
                     className={`h-10 w-10 object-contain ${selectedSkill.iconDark ? "dark:hidden" : ""}`}
@@ -157,7 +170,7 @@ export default function Skills({ projects }: { projects: Project[] }) {
                   {selectedSkill.iconDark ? (
                     <Image
                       src={selectedSkill.iconDark}
-                      alt={`${selectedSkill.name} logo`}
+                      alt={text.logo(selectedSkill.name)}
                       width={40}
                       height={40}
                       className="hidden h-10 w-10 object-contain dark:block"
@@ -176,16 +189,18 @@ export default function Skills({ projects }: { projects: Project[] }) {
               <div className="flex flex-grow flex-col gap-4">
                 <div>
                   <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500">
-                    <RiSparklingLine size={14} className="text-blue-500" /> Usage &amp; Experience
+                    <RiSparklingLine size={14} className="text-blue-500" /> {text.usage}
                   </h4>
-                  <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">{selectedSkill.description}</p>
+                  <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                    {locale === "vi" ? selectedSkill.descriptionVi : selectedSkill.description}
+                  </p>
                 </div>
               </div>
             </div>
 
             <div className="flex min-h-0 flex-col bg-white p-6 dark:bg-[#0A0A0A] md:w-1/2 md:overflow-y-auto md:p-8">
               <h4 className="mb-4 flex items-center gap-1.5 border-b border-gray-100 pb-2 text-xs font-semibold uppercase tracking-widest text-gray-400 dark:border-[#1F1F1F] dark:text-gray-500">
-                <RiBriefcaseLine size={14} className="text-blue-500" /> Related Projects ({activeRelatedProjects.length})
+                <RiBriefcaseLine size={14} className="text-blue-500" /> {text.related} ({activeRelatedProjects.length})
               </h4>
 
               {activeRelatedProjects.length > 0 ? (
@@ -196,12 +211,12 @@ export default function Skills({ projects }: { projects: Project[] }) {
                         <h5 className="text-base font-bold text-gray-900 dark:text-white">{project.title}</h5>
                         <div className="flex items-center gap-2">
                           {project.githubUrl && (
-                            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-gray-200 bg-white p-1 text-gray-500 transition-colors hover:text-blue-500 dark:border-white/5 dark:bg-[#1A1A1A] dark:text-gray-400" title="View Repository">
+                            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-gray-200 bg-white p-1 text-gray-500 transition-colors hover:text-blue-500 dark:border-white/5 dark:bg-[#1A1A1A] dark:text-gray-400" title={text.repository}>
                               <RiGithubLine size={16} />
                             </a>
                           )}
                           {project.liveDemoUrl && (
-                            <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-gray-200 bg-white p-1 text-gray-500 transition-colors hover:text-blue-500 dark:border-white/5 dark:bg-[#1A1A1A] dark:text-gray-400" title="Open Live Demo">
+                            <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-gray-200 bg-white p-1 text-gray-500 transition-colors hover:text-blue-500 dark:border-white/5 dark:bg-[#1A1A1A] dark:text-gray-400" title={copy.openDemo}>
                               <RiExternalLinkLine size={16} />
                             </a>
                           )}
@@ -230,9 +245,9 @@ export default function Skills({ projects }: { projects: Project[] }) {
               ) : (
                 <div className="flex flex-grow flex-col items-center justify-center rounded-xl border border-dashed border-gray-200 px-4 py-12 text-center dark:border-[#1F1F1F]">
                   <RiCodeSSlashLine size={36} className="mb-3 text-gray-300 dark:text-gray-700" />
-                  <p className="mb-1 text-sm font-semibold text-gray-700 dark:text-gray-300">No projects linked yet</p>
+                  <p className="mb-1 text-sm font-semibold text-gray-700 dark:text-gray-300">{text.emptyHeading}</p>
                   <p className="max-w-xs text-xs leading-normal text-gray-400 dark:text-gray-500">
-                    I haven&apos;t added projects containing this exact technology tag yet. Check back soon!
+                    {text.emptyDescription}
                   </p>
                 </div>
               )}

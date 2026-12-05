@@ -42,6 +42,7 @@ export type EducationItem = z.infer<typeof EducationItemSchema>;
 export const ProfileSchema = z.object({
   name: z.string(),
   role: z.string(),
+  roleVi: z.string().optional(),
   avatar: z.string(),
   email: z.string().email(),
   resumeUrl: z.string().url().optional(),

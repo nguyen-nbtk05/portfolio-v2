@@ -3,9 +3,19 @@
 import { useCallback } from "react";
 import { useTheme } from "next-themes";
 import { GitHubCalendar } from "react-github-calendar";
+import type { Locale } from "@/lib/i18n";
+import { messages } from "@/lib/messages";
 
-export default function GithubGraph() {
+const labelsVi = {
+  months: Array.from({ length: 12 }, (_, index) => `Thg ${index + 1}`),
+  weekdays: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
+  totalCount: "{{count}} lượt đóng góp trong năm qua",
+  legend: { less: "Ít", more: "Nhiều" },
+};
+
+export default function GithubGraph({ locale }: { locale: Locale }) {
   const { resolvedTheme } = useTheme();
+  const text = messages[locale].github;
   const calendarRef = useCallback((calendar: HTMLElement | null) => {
     if (!calendar) return;
 
@@ -53,7 +63,7 @@ export default function GithubGraph() {
   return (
     <div className="flex w-full flex-col gap-2 px-4 py-4 text-black dark:text-white sm:px-8">
       <div className="mb-3 flex items-center gap-3 sm:mb-4 sm:gap-4">
-        <h1 className="text-sm font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 sm:text-lg">Github Activities</h1>
+        <h1 className="text-sm font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 sm:text-lg">{text.heading}</h1>
         <div className="h-[1px] flex-grow bg-gray-100 dark:bg-[#1F1F1F]" />
       </div>
 
@@ -65,6 +75,8 @@ export default function GithubGraph() {
             blockSize={14}
             blockMargin={4}
             fontSize={15}
+            labels={locale === "vi" ? labelsVi : undefined}
+            errorMessage={text.error}
             colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
           />
         </div>

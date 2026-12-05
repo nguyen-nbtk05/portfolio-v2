@@ -8,12 +8,13 @@ import { RiCloseLine } from "@remixicon/react";
 
 type ModalProps = {
   label: string;
+  closeLabel: string;
   onClose: () => void;
   children: ReactNode;
   maxWidth?: string;
 };
 
-export default function Modal({ label, onClose, children, maxWidth = "max-w-5xl" }: ModalProps) {
+export default function Modal({ label, closeLabel, onClose, children, maxWidth = "max-w-5xl" }: ModalProps) {
   const lenis = useLenis();
   const [isMobile, setIsMobile] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -80,7 +81,7 @@ export default function Modal({ label, onClose, children, maxWidth = "max-w-5xl"
             onClick={onClose}
             autoFocus
             className="absolute right-4 top-4 z-50 rounded-full border border-gray-200 bg-white p-2 text-gray-700 shadow-sm transition hover:bg-white hover:text-gray-900 dark:border-white/10 dark:bg-[#0A0A0A] dark:text-gray-300 dark:hover:bg-[#111111] dark:hover:text-white md:bg-white/80 md:backdrop-blur-md dark:md:bg-[#0A0A0A]/80"
-            aria-label="Close dialog"
+            aria-label={closeLabel}
           >
             <RiCloseLine size={24} />
           </button>

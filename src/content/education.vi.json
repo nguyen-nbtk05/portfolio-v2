@@ -1,0 +1,13 @@
+[
+  {
+    "school": "Trường Đại học Đà Lạt",
+    "degree": "Kỹ sư chuyên ngành Mạng máy tính và Truyền thông dữ liệu",
+    "duration": "2023 – nay",
+    "details": [
+      "Đang theo học chương trình kỹ sư ngành Mạng máy tính và Truyền thông dữ liệu.",
+      "Học và thực hành quản trị Linux, bảo mật mạng và tăng cường bảo mật hệ thống.",
+      "Thực hiện các dự án tự động hóa hạ tầng."
+    ],
+    "skills": ["Mạng máy tính", "Linux", "Bảo mật mạng"]
+  }
+]

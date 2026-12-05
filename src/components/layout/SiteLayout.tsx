@@ -1,24 +1,20 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import { Caveat, Hanken_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Providers from "@/components/layout/Providers";
-import SplashScreen from "@/components/layout/SplashScreen";
 import PageLayout from "@/components/layout/PageLayout";
 import Profile from "@/components/sections/Profile";
 import Navbar from "@/components/layout/Navbar";
 import { getProfile } from "@/lib/content";
+import { localizedPath, type Locale } from "@/lib/i18n";
 import {
   GTAG_ID,
-  OG_IMAGE,
-  SITE_DESCRIPTION,
-  SITE_TITLE,
   SITE_URL,
-  TWITTER_CREATOR,
   UMAMI_SRC,
   UMAMI_WEBSITE_ID,
 } from "@/lib/site";
-import "./globals.css";
+import "@/app/globals.css";
 
 const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin", "vietnamese"],
@@ -33,35 +29,6 @@ const caveat = Caveat({
   variable: "--font-caveat",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: SITE_TITLE,
-    template: "%s | Nora",
-  },
-  description: SITE_DESCRIPTION,
-  keywords: ["Nora", "Computer Networks", "Data Communications", "Linux", "Python", "Portfolio"],
-  authors: [{ name: "Nora" }],
-  robots: { index: true, follow: true },
-  alternates: { canonical: SITE_URL },
-  openGraph: {
-    type: "website",
-    url: SITE_URL,
-    title: SITE_TITLE,
-    description:
-      "Portfolio of Nora, a Bachelor of Engineering in Computer Networks and Data Communications.",
-    images: [{ url: OG_IMAGE }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [OG_IMAGE],
-    creator: TWITTER_CREATOR,
-  },
-  icons: { icon: OG_IMAGE },
-};
-
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
@@ -69,30 +36,29 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const profile = getProfile();
+export default function SiteLayout({ children, locale }: { children: React.ReactNode; locale: Locale }) {
+  const profile = getProfile(locale);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name,
     jobTitle: profile.role,
-    url: SITE_URL,
+    url: new URL(localizedPath(locale, "/"), SITE_URL).href,
     email: `mailto:${profile.email}`,
     image: profile.avatar,
     sameAs: Object.values(profile.social),
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <body className={`${hankenGrotesk.variable} ${caveat.variable}`}>
         <Providers>
-          {/* <SplashScreen /> */}
           <div className="flex min-h-screen flex-col bg-white text-gray-900 transition-colors duration-300 dark:bg-[#0A0A0A] dark:text-gray-100">
             <div className="flex-1 sm:px-6 lg:px-16">
               <div className="flex min-h-screen flex-col border-x border-solid border-gray-200 bg-white transition-colors duration-300 dark:border-[#1F1F1F] dark:bg-[#0A0A0A] lg:flex-row">
-                <PageLayout profile={<Profile />}>
-                  <Navbar />
+                <PageLayout profile={<Profile locale={locale} />}>
+                  <Navbar locale={locale} />
                   {children}
                 </PageLayout>
               </div>

@@ -17,6 +17,8 @@ type CardsProps = {
   description: string;
   techStack?: string[] | string;
   image?: string;
+  imageAlt?: string;
+  lang?: string;
   to?: string;
   liveDemoUrl?: string;
   onClick?: () => void;
@@ -24,7 +26,7 @@ type CardsProps = {
   className?: string;
 };
 
-function CardContent({ title, description, techStack, image }: Required<Pick<CardsProps, "title" | "description">> & { techStack: string[]; image?: string }) {
+function CardContent({ title, description, techStack, image, imageAlt }: Pick<CardsProps, "title" | "description" | "image" | "imageAlt"> & { techStack: string[] }) {
   const visible = techStack.slice(0, 3);
   const rest = techStack.length - visible.length;
   return (
@@ -33,7 +35,7 @@ function CardContent({ title, description, techStack, image }: Required<Pick<Car
         <div className="relative h-40 w-full overflow-hidden rounded-t-md bg-gray-100 dark:bg-gray-800 sm:h-48">
           <Image
             src={image}
-            alt={`${title} project screenshot`}
+            alt={imageAlt ?? `${title} project screenshot`}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
@@ -73,6 +75,8 @@ export default function Cards({
   description,
   techStack,
   image,
+  imageAlt,
+  lang,
   to,
   liveDemoUrl,
   onClick,
@@ -82,7 +86,7 @@ export default function Cards({
   const stack = normalizeTechStack(techStack);
   const commonClasses = `flex min-w-0 w-full flex-col rounded-md border border-solid border-gray-200 bg-white text-black shadow-sm transition-all hover:border-gray-300 dark:border-[#1F1F1F] dark:bg-[#0A0A0A] dark:text-gray-100 dark:hover:border-gray-600 ${className}`;
   const content: ReactNode = (
-    <CardContent title={title} description={description} techStack={stack} image={image} />
+    <CardContent title={title} description={description} techStack={stack} image={image} imageAlt={imageAlt} />
   );
 
   if (onClick) {
@@ -95,7 +99,7 @@ export default function Cards({
 
   if (to) {
     return (
-      <Link href={to} aria-label={ariaLabel || title} className={commonClasses}>
+      <Link href={to} aria-label={ariaLabel || title} lang={lang} className={commonClasses}>
         {content}
       </Link>
     );

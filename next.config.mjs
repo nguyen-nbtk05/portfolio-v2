@@ -1,5 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: { globalNotFound: true },
+  async redirects() {
+    return [{ source: "/en/:path*", destination: "/:path*", permanent: true }];
+  },
+  async rewrites() {
+    return [
+      { source: "/", destination: "/en" },
+      { source: "/blogs/:path*", destination: "/en/blogs/:path*" },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "i.ibb.co" },

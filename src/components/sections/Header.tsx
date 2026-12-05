@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { getFeatured } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
+import { messages } from "@/lib/messages";
 import Magnetic from "../ui/Magnetic";
 
-export default function Header() {
-  const featuredItems = getFeatured();
-
+export default function Header({ locale }: { locale: Locale }) {
+  const text = messages[locale].header;
 
   return (
     <div className="relative flex flex-col gap-8 px-4 py-4 text-black dark:text-white sm:px-8 md:pt-16">
@@ -12,7 +12,7 @@ export default function Header() {
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-4">
             <h1 className="whitespace-nowrap text-sm font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 sm:text-lg">
-              Lowkey Vibes
+              {text.heading}
             </h1>
             <div className="h-[1px] flex-grow bg-gray-100 dark:bg-[#1F1F1F]" />
           </div>
@@ -20,7 +20,7 @@ export default function Header() {
           <Magnetic scale={0.07}>
             <Image
               src="/_).gif"
-              alt="GIF"
+              alt={text.imageAlt}
               width={640}
               height={360}
               unoptimized

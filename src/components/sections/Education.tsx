@@ -1,6 +1,8 @@
 import { GraduationCap } from "lucide-react";
 import { RiCalendarLine } from "@remixicon/react";
 import { getEducation } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
+import { messages } from "@/lib/messages";
 import type { EducationItem } from "@/lib/types";
 
 function EducationCard({ item }: { item: EducationItem }) {
@@ -52,13 +54,13 @@ function EducationCard({ item }: { item: EducationItem }) {
   );
 }
 
-export default function Education() {
-  const educationData = getEducation();
+export default function Education({ locale }: { locale: Locale }) {
+  const educationData = getEducation(locale);
 
   return (
     <div className="flex w-full flex-col gap-4 bg-white px-4 py-4 transition-colors duration-300 dark:bg-[#0A0A0A] sm:gap-6 sm:px-8">
       <div className="flex items-center gap-3 sm:gap-4">
-        <h1 className="text-sm font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 sm:text-lg">Education</h1>
+        <h1 className="text-sm font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 sm:text-lg">{messages[locale].education}</h1>
         <div className="h-[1px] flex-grow bg-gray-100 dark:bg-[#1F1F1F]" />
       </div>
 

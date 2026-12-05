@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useSelectedLayoutSegments } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { unlocalizedPath } from "@/lib/i18n";
 
 export default function PageLayout({ children, profile }: { children: ReactNode; profile: ReactNode }) {
-  const [section, slug] = useSelectedLayoutSegments();
-  const showProfile = section !== "blogs" || slug === undefined;
+  const showProfile = !unlocalizedPath(usePathname()).startsWith("/blogs/");
 
   return (
     <>

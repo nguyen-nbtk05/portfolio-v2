@@ -3,8 +3,12 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { RiArrowLeftLine } from "@remixicon/react";
+import { localizedPath, type Locale } from "@/lib/i18n";
+import { messages } from "@/lib/messages";
 
-export default function NotFound() {
+export default function NotFound({ locale }: { locale: Locale }) {
+  const text = messages[locale].notFound;
+
   return (
     <div className="flex min-h-[75vh] flex-col items-center justify-center px-8 py-32 text-center text-black dark:text-white">
       <motion.div
@@ -29,32 +33,32 @@ export default function NotFound() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-red-600" />
               </span>
-              Coder: Busy Coding
+              {text.status}
             </div>
           </div>
 
           <img
             src="https://media.giphy.com/media/ZVik7pBtu9dNS/giphy.gif"
-            alt="Coder is busy coding"
+            alt={text.imageAlt}
             loading="lazy"
             className="h-48 w-full select-none object-cover filter dark:brightness-90 md:h-52"
           />
         </motion.div>
 
         <div className="flex flex-col gap-2">
-          <h2 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white md:text-2xl">Developer is in the Zone</h2>
+          <h2 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white md:text-2xl">{text.heading}</h2>
           <p className="px-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400 md:text-base">
-            The coder is currently locked in, writing clean code and shipping features. Meanwhile, you&apos;ve taken a wrong turn and landed in the void!
+            {text.description}
           </p>
         </div>
 
         <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
           <Link
-            href="/"
+            href={localizedPath(locale, "/")}
             className="group inline-flex items-center gap-2 rounded-md border border-transparent bg-black px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:bg-neutral-900 dark:border-white/10 dark:bg-white dark:text-black dark:hover:bg-neutral-100"
           >
             <RiArrowLeftLine size={18} className="transition-transform duration-300 group-hover:-translate-x-1" />
-            Go Back Home
+            {text.home}
           </Link>
         </motion.div>
       </motion.div>
