@@ -39,6 +39,11 @@ body {
   display: none;
 }
 
+@layer components {
+  .navbar-control-surface {
+    @apply border border-gray-200 bg-white/90 backdrop-blur-sm dark:border-[#1F1F1F] dark:bg-black/90 sm:bg-white/50 sm:dark:bg-black/50;
+  }
+}
 
 @layer utilities {
   @keyframes fadeInUp {

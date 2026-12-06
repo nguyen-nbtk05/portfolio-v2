@@ -5,7 +5,7 @@ import LanguageToggle from "../ui/LanguageToggle";
 import Magnetic from "../ui/Magnetic";
 import ThemeToggle from "../ui/ThemeToggle";
 
-const linkClass = "flex min-h-11 items-center whitespace-nowrap rounded-md border border-gray-200 bg-white/90 px-2.5 py-2 text-sm font-semibold text-gray-600 backdrop-blur-sm transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 dark:border-[#1F1F1F] dark:bg-black/90 dark:text-gray-300 dark:hover:text-white min-[360px]:px-3 sm:bg-white/50 sm:px-4 sm:text-lg sm:dark:bg-black/50";
+const linkClass = "navbar-control-surface flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-semibold text-gray-600 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 dark:text-gray-300 dark:hover:text-white min-[360px]:px-3 sm:px-4 sm:text-lg";
 
 export default function Navbar({ locale }: { locale: Locale }) {
   const text = messages[locale].nav;

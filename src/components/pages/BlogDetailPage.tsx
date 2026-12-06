@@ -149,7 +149,7 @@ export default async function BlogDetailPage({ locale, params }: { locale: Local
 
       <div className={headings.length > 0 ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_16rem]" : undefined}>
         {headings.length > 0 && <BlogTableOfContents headings={headings} locale={locale} contentLocale={blog.locale} />}
-        <article lang={blog.locale} className="prose min-w-0 max-w-none leading-relaxed text-gray-700 prose-headings:scroll-mt-24 prose-img:mx-auto prose-img:max-w-[min(90%,40rem)] dark:prose-invert dark:text-gray-300">
+        <article lang={blog.locale} className="prose min-w-0 max-w-none text-[1.0625rem] leading-relaxed text-gray-700 prose-headings:scroll-mt-24 prose-img:mx-auto prose-img:max-w-[min(90%,40rem)] dark:prose-invert dark:text-gray-300">
           {content}
         </article>
       </div>

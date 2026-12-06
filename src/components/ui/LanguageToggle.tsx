@@ -52,12 +52,12 @@ export default function LanguageToggle({ locale, label, languageNames }: {
       ref={track}
       role="group"
       aria-label={label}
-      className="relative isolate grid grid-cols-2 self-center rounded-lg border border-[#E4E4E4] bg-white p-1 dark:border-[#2A2A2A] dark:bg-black"
+      className="navbar-control-surface relative isolate grid grid-cols-2 self-center rounded-lg p-1"
     >
       <motion.span
         aria-hidden="true"
         style={{ x }}
-        className="pointer-events-none absolute left-1 top-1 size-[35px] rounded-md bg-neutral-100 dark:bg-[#1D1D1D]"
+        className="pointer-events-none absolute left-1 top-1 size-[35px] rounded-md bg-black/5 dark:bg-white/10"
       />
       {locales.map((choice) => (
         <Link

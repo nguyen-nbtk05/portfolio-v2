@@ -56,7 +56,7 @@ export default function SiteLayout({ children, locale }: { children: React.React
       <body className={`${hankenGrotesk.variable} ${caveat.variable}`}>
         <Providers splashLabel={messages[locale].loading}>
           <div className="flex min-h-screen flex-col bg-white text-gray-900 transition-colors duration-300 dark:bg-[#0A0A0A] dark:text-gray-100">
-            <div className="flex-1 sm:px-6 lg:px-16">
+            <div className="flex-1 sm:px-6 lg:px-20">
               <div className="flex min-h-screen flex-col border-x border-solid border-gray-200 bg-white transition-colors duration-300 dark:border-[#1F1F1F] dark:bg-[#0A0A0A] lg:flex-row">
                 <PageLayout profile={<Profile locale={locale} />}>
                   <Navbar locale={locale} />

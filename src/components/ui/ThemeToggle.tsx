@@ -19,7 +19,7 @@ export default function ThemeToggle({ label }: { label: string }) {
         onThemeChange={setTheme}
         disabled={!mounted}
         aria-pressed={mounted && resolvedTheme === "dark"}
-        className="flex h-full min-h-11 min-w-11 items-center justify-center rounded-md border border-gray-200 bg-white/90 px-3 py-2 text-gray-600 backdrop-blur-sm transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 dark:border-[#1F1F1F] dark:bg-black/90 dark:text-gray-300 dark:hover:text-white sm:bg-white/50 sm:dark:bg-black/50 [&_svg]:h-5 [&_svg]:w-5"
+        className="navbar-control-surface flex h-full min-h-11 min-w-11 items-center justify-center rounded-md px-3 py-2 text-gray-600 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 dark:text-gray-300 dark:hover:text-white [&_svg]:h-5 [&_svg]:w-5"
         aria-label={label}
       >
         <Moon aria-hidden="true" className="dark:hidden" />
