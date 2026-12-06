@@ -11,7 +11,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const text = messages[locale].nav;
 
   return (
-    <nav aria-label={text.label} className="fixed right-3 top-5 z-40 flex gap-1.5 transition-all duration-300 min-[360px]:right-5 min-[360px]:gap-2 sm:right-6 sm:gap-4 md:right-20">
+    <nav aria-label={text.label} className="fixed right-3 top-5 z-40 flex gap-1.5 transition-all duration-300 min-[360px]:right-5 min-[360px]:gap-2 sm:right-6 sm:gap-4 md:right-24">
       <Magnetic>
         <Link href={localizedPath(locale, "/")} className={linkClass}>
           {text.home}
