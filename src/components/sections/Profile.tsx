@@ -172,7 +172,7 @@ export default function Profile({ locale }: { locale: Locale }) {
             </p>
             <p className="mt-1 text-base leading-[2.125rem] text-gray-600 dark:text-gray-300 sm:text-lg sm:leading-[2.125rem]">
               {locale === "vi" ? (
-                <>Sinh viên chuyên ngành {networks}và {communications},<br />có tư duy kỹ thuật và đặc biệt quan tâm đến {networking}<br />và {linux}</>
+                <>Sinh viên chuyên ngành {networks}và {communications}, có tư duy kỹ thuật và đặc biệt quan tâm đến {networking}và {linux}</>
               ) : (
                 <>{networks}and {communications} undergraduate student, with a strong technical mindset and a deep interest in {networking}and {linux}</>
               )}
